@@ -1,0 +1,58 @@
+# Keeps https://stevemorris528.github.io/ an exact copy of https://androiddc.ddns.net/
+# Every 3 hours (and when started by hand from the Actions tab) it downloads every file
+# listed in https://androiddc.ddns.net/files.txt, replaces the site files in this
+# repository with them, and commits only if something changed. GitHub Pages then
+# republishes the site by itself.
+# If the home server can't be reached, or any file fails to download, nothing is changed.
+name: Mirror androiddc.ddns.net
+
+on:
+  schedule:
+    - cron: "17 */3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mirror
+  cancel-in-progress: false
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download the live site
+        run: |
+          set -euo pipefail
+          SRC="https://androiddc.ddns.net"
+          rm -rf /tmp/site && mkdir -p /tmp/site
+          curl -fsS --retry 3 --max-time 60 "$SRC/files.txt" -o /tmp/site/files.txt
+          count=$(grep -c . /tmp/site/files.txt)
+          if [ "$count" -lt 20 ]; then echo "files.txt looks wrong ($count lines)"; exit 1; fi
+          while IFS= read -r f; do
+            [ -z "$f" ] && continue
+            case "$f" in /*|*..*) echo "Unsafe path: $f"; exit 1;; esac
+            mkdir -p "/tmp/site/$(dirname "$f")"
+            curl -fsS --retry 3 --max-time 120 "$SRC/$f" -o "/tmp/site/$f"
+          done < /tmp/site/files.txt
+          echo "Downloaded $count files"
+
+      - name: Replace the site files
+        run: |
+          set -euo pipefail
+          find . -mindepth 1 -maxdepth 1 ! -name .git ! -name .github ! -name .nojekyll ! -name README.md -exec rm -rf {} +
+          cp -a /tmp/site/. .
+          touch .nojekyll
+
+      - name: Commit if anything changed
+        run: |
+          set -euo pipefail
+          git add -A
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Mirror androiddc.ddns.net ($(date -u +%Y-%m-%dT%H:%MZ))"
+          git push

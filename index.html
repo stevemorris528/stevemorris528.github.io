@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Android-DC++</title>
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="canonical" href="https://stevemorris528.github.io/">
+<meta name="description" content="Android-DC++ is a Direct Connect (DC++) client for Android, built on top of the original open-source AnDCpp project. NMDC, NMDCS, ADC and ADCS hubs.">
+<link rel="preload" as="image" type="image/webp" imagesrcset="shots/welcome-280.webp 280w, shots/welcome-420.webp 420w, shots/welcome-540.webp 540w" imagesizes="(max-width:700px) 240px, 280px" fetchpriority="high">
+<style id="sitecss">
+/* VOICE: confident product site, plain words.
+   IDEA: a phone connected to hubs — the app is the hero.
+   PICTURE: a drawn phone showing the Hubs tab.
+   COLOUR and TYPE: white / ink / signal green; Roboto (same as the app).
+   LAYOUT: sticky nav, green hero band, sections, footer. */
+:root{color-scheme:dark;
+  --bg:#0b0f0d;--ink:#ecf3ef;--mute:#a3b2ab;
+  --green:#3f6212;--green-d:#3fd391;--mist:#3f6212;
+  --line:#22302a;--card:#121a16}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Roboto,system-ui,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Roboto,system-ui,sans-serif;font-weight:700;line-height:1.1;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(26px,3.2vw,36px)}h3{font-size:20px}
+a{color:var(--green-d);overflow-wrap:anywhere}
+code{font:14px/1.4 ui-monospace,Consolas,monospace;color:var(--ink);background:var(--mist);padding:2px 5px;border-radius:4px;overflow-wrap:anywhere}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,16px)}
+.band{padding:clamp(40px,6vw,80px) 0}
+.alt{background:var(--mist)}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;min-height:60px;flex-wrap:wrap}
+.brand{font:700 18px Roboto,sans-serif;color:var(--ink);text-decoration:none;margin-right:auto;display:flex;gap:10px;align-items:center}
+.brand img{height:40px;width:auto;display:block}
+.links{display:flex;gap:4px 18px;flex-wrap:wrap}
+.links a{color:var(--ink);text-decoration:none;font-size:15px;padding:8px 0}
+.links a:hover{color:var(--green-d)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:10px;font-weight:600;text-decoration:none;border:2px solid transparent}
+.btn.main{background:#0b0b10;color:#fff}
+.btn.ghost{border-color:currentColor;color:#fff}
+.btn:focus-visible,.links a:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}
+
+/* hero */
+.hero{background:var(--green);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px;align-items:center;padding-block:clamp(40px,6vw,84px)}
+.hero .phone{order:-1}
+.applogo{display:flex;align-items:flex-end;gap:12px;margin:0 0 22px}
+.applogo img{height:clamp(90px,11vw,130px);width:auto}
+.applogo span{font:400 clamp(48px,6vw,70px)/.95 Roboto,system-ui,sans-serif;color:#fff;margin-bottom:-.04em}
+.applogo.sm{gap:7px;margin:0 0 10px}
+.applogo.sm img{height:25px}
+.applogo.sm span{font-size:14px;color:inherit}
+.hero p{font-size:18px;max-width:34em;margin:0 0 24px;color:#eafff4}
+.hero .meta{font-size:15px;margin-top:18px;color:#d5f8e6}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.phone{width:100%;max-width:300px;justify-self:center;background:#0b0b10;padding:10px;border-radius:34px;box-shadow:0 24px 50px rgba(0,40,20,.4)}
+.phone img{display:block;width:100%;height:auto;border-radius:26px}
+
+/* screenshots */
+.shots{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 18px;margin-top:8px}
+.shots figure{flex:none;width:220px;margin:0;scroll-snap-align:start}
+.shots img{display:block;width:100%;height:auto;border-radius:18px;border:6px solid #0b0b10;background:#0b0b10}
+.shots figcaption{margin-top:10px;font-weight:600}
+.shots figcaption span{display:block;font-weight:400;color:var(--mute);font-size:14px}
+.admin-shots{margin-top:36px}
+
+/* feedback form */
+.fb{display:flex;flex-direction:column;gap:6px}
+.fb label{font-weight:500;margin-top:10px}
+.fb label span{font-weight:400;color:var(--mute);font-size:14px}
+.fb input:not([type=radio]):not([type=checkbox]),.fb textarea{font:16px/1.5 Roboto,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;width:100%;min-height:46px}
+.fb textarea{resize:vertical}
+.fb input:focus-visible,.fb textarea:focus-visible{outline:3px solid var(--green-d);outline-offset:1px;border-color:transparent}
+.fb .row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
+.seg{border:0;padding:0;margin:0;display:flex;gap:10px;flex-wrap:wrap}
+.seg legend{font-weight:500;margin-bottom:8px;padding:0}
+.seg label{margin:0;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:10px;cursor:pointer;background:var(--bg)}
+.seg label:has(input:checked){border-color:var(--green-d);color:var(--green-d)}
+.seg input{accent-color:var(--green-d);width:18px;height:18px}
+.fb .btn{margin-top:16px;align-self:flex-start;background:var(--green);color:#fff;border:2px solid var(--green-d);font-size:16px;cursor:pointer}
+.fb .btn:disabled{opacity:.6;cursor:wait}
+.hp{position:absolute;left:-9999px;width:1px;height:1px}
+#fb-status{min-height:1.5em;margin:6px 0 0}
+#fb-status.ok{color:var(--green-d)}#fb-status.err{color:#ff8a80}
+@media(max-width:480px){.fb .row2{grid-template-columns:minmax(0,1fr)}}
+.shotnav{display:flex;gap:10px;justify-content:flex-end;margin-top:-8px}
+.shotnav button{min-width:44px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:18px;cursor:pointer}
+.shotnav button:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+
+/* highlights */
+.hl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;border-top:1px solid var(--line)}
+.hl div{padding:24px 20px 4px 0}
+.hl b{display:block;font:700 22px Roboto,sans-serif;margin-bottom:4px}
+.hl span{color:var(--mute);font-size:15px}
+
+/* features */
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 36px}
+.grid h3{margin-top:0}
+.grid.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:480px){.grid.grid2{grid-template-columns:minmax(0,1fr)}}
+.grid ul{margin:0;padding-left:1.1em;color:var(--mute)}
+.grid li{margin:4px 0}
+
+/* table */
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;background:var(--mist)}
+td:first-child{white-space:nowrap}
+.note{background:var(--card);border-left:4px solid var(--green);padding:16px 20px;margin-top:24px;border-radius:0 8px 8px 0}
+
+/* two col */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+.lead{font-size:18px;color:var(--mute);max-width:40em}
+
+/* download */
+.dl{background:#0b0b10;color:#fff}
+.dl .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+.dl p,.dl li{color:#c9d3ce}
+.dl ol{padding-left:1.2em}
+.dl .btn.main{background:transparent;border-color:var(--green-d);color:var(--green-d)}
+.dl .btn.main:hover{background:color-mix(in srgb,var(--green-d) 15%,transparent)}
+.dl a{color:#5fe0a6}
+
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;gap:12px 28px;flex-wrap:wrap;justify-content:space-between;align-items:flex-end}
+
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){
+  .hero .wrap,.two,.dl .wrap{grid-template-columns:minmax(0,1fr)}
+  .phone{max-width:260px}  .grid{grid-template-columns:minmax(0,1fr)}
+  .links{width:100%;gap:2px 14px}
+  nav{position:static}
+  table{font-size:13px}
+  td:first-child{white-space:normal}  #hubs th,#hubs td{padding:10px 8px}
+}
+
+/* guide page */
+.doc{overflow-wrap:anywhere;max-width:820px;margin:0 auto;padding:32px max(5vw,16px) 64px}
+.doc h1{font-size:clamp(28px,4vw,40px)}
+.doc h2{font-size:26px;margin-top:2em;padding-top:.6em;border-top:1px solid var(--line)}
+.doc h3{margin-top:1.6em}
+.doc table{margin:16px 0}
+.doc pre{background:var(--mist);padding:14px;border-radius:8px;overflow-x:auto}
+.doc pre code{background:none;padding:0}
+.doc hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+.langs{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 20px}
+.langs a{padding:8px 12px;border:1px solid var(--line);border-radius:8px;text-decoration:none;color:var(--ink);font-size:14px}
+.dlguide{margin:14px 0 0}
+.dlguide button{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 10px;border-radius:6px;border:1px solid var(--green-d);background:transparent;color:var(--green-d);font:14px Roboto,system-ui,sans-serif;cursor:pointer}
+.dlguide button::before{content:"\2B07"}
+.dlguide button:hover{background:color-mix(in srgb,var(--green-d) 15%,transparent)}
+#out>h1:first-child{margin-top:1.6rem}
+/* Sunken card 3D effect (chosen on the colour test page) */
+.hero,.alt{position:relative;z-index:1}
+.hero,.alt{margin:20px clamp(8px,2vw,24px);border-radius:20px;background-image:linear-gradient(180deg,rgba(0,0,0,.22),rgba(255,255,255,.06));box-shadow:inset 0 10px 18px -4px rgba(0,0,0,.75),inset 0 -2px 0 rgba(255,255,255,.18),inset 6px 0 12px -6px rgba(0,0,0,.5),inset -6px 0 12px -6px rgba(0,0,0,.5),0 1px 0 rgba(255,255,255,.08)}
+.band:not(.alt){position:relative;z-index:1;margin:20px clamp(8px,2vw,24px);border-radius:20px;background-image:linear-gradient(180deg,rgba(0,0,0,.7),rgba(255,255,255,.07) 70%,rgba(255,255,255,.09));box-shadow:inset 0 22px 30px -8px #000,inset 0 6px 10px -2px rgba(0,0,0,.95),inset 0 -2px 0 rgba(255,255,255,.22),inset 0 -10px 16px -10px rgba(255,255,255,.12),inset 14px 0 22px -10px #000,inset -14px 0 22px -10px #000,0 0 0 1px color-mix(in srgb,var(--green) 70%,transparent),0 0 10px 1px color-mix(in srgb,var(--green) 35%,transparent)}
+.links{gap:8px}.links a{padding:7px 14px;border-radius:10px;background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(255,255,255,.04));box-shadow:inset 0 4px 8px -2px rgba(0,0,0,.95),inset 0 -1px 0 rgba(255,255,255,.14),inset 3px 0 6px -3px rgba(0,0,0,.8),inset -3px 0 6px -3px rgba(0,0,0,.8),0 0 0 1px color-mix(in srgb,var(--green) 70%,transparent),0 0 6px 1px color-mix(in srgb,var(--green) 35%,transparent)}
+/* Selected top tab */
+.links a[aria-current=page]{color:#fff;font-weight:700;background:var(--green);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 0 0 2px var(--green-d),0 0 10px 2px color-mix(in srgb,var(--green-d) 45%,transparent)}
+#hubs table{border-collapse:separate;border-spacing:0}#hubs thead th{border-bottom:0;background-image:linear-gradient(180deg,rgba(0,0,0,.22),rgba(255,255,255,.06));box-shadow:inset 0 6px 10px -3px rgba(0,0,0,.75),inset 0 -2px 0 rgba(255,255,255,.18)}#hubs thead th:first-child{border-radius:12px 0 0 12px;box-shadow:inset 0 6px 10px -3px rgba(0,0,0,.75),inset 0 -2px 0 rgba(255,255,255,.18),inset 5px 0 8px -4px rgba(0,0,0,.6)}#hubs thead th:last-child{border-radius:0 12px 12px 0;box-shadow:inset 0 6px 10px -3px rgba(0,0,0,.75),inset 0 -2px 0 rgba(255,255,255,.18),inset -5px 0 8px -4px rgba(0,0,0,.6)}
+
+/* Click-to-enlarge screenshots */
+.zoomable{cursor:zoom-in}
+.lightbox{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:2vh 2vw;background:rgba(0,0,0,.9);cursor:zoom-out}
+.lightbox[hidden]{display:none}
+.lightbox img{max-width:96vw;max-height:96vh;width:auto;height:auto;border-radius:18px;box-shadow:0 10px 40px rgba(0,0,0,.8)}
+.lbclose{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(0,0,0,.6);color:#fff;font-size:20px;cursor:pointer}
+/* Hub admin: Verlihub and uHub parts */
+.hubpart{margin-top:24px}
+#uhub,#ynhub,#ptokax{margin-top:44px;padding-top:36px;border-top:1px solid rgba(255,255,255,.3)}
+.hubname{font-size:28px}
+
+@media print{
+  nav,footer,.langs,.dlguide{display:none!important}
+  body{background:#fff;color:#000;font-size:11pt}
+  .doc{max-width:none;padding:0}
+  #out>h1:first-child{margin-top:0}
+  a{color:#000}
+  .doc code,.doc pre{background:#eee;color:#000}
+  th,td,.doc h2,.doc hr{border-color:#bbb}
+  .scroll{overflow:visible}
+  pre,tr,img{break-inside:avoid}
+  h1,h2,h3,h4{break-after:avoid;color:#000}
+}
+.langs a[aria-current]{background:var(--green);border-color:var(--green);color:#fff}
+#status{color:var(--mute)}
+
+/* language menu */
+.langsel{font:14px/1.2 Roboto,system-ui,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 8px;min-height:36px;cursor:pointer}
+.langsel:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}
+.hubline{margin-top:30px}
+.hublist{display:inline-flex;align-items:center;gap:5px;vertical-align:bottom}
+footer .ftsep{margin:0 1.5em}
+footer .wrap.two{display:grid;align-items:end;gap:12px 40px}
+.ghlink{display:inline-flex;align-items:flex-start;gap:8px}
+.ghmark{fill:var(--ink);flex:none;margin-top:.15em}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="brand" href="#top"><img src="logo-184.webp" alt="" width="47" height="40">Android-DC++</a>
+  <div class="links">
+    <a href="#features" data-i="n.features">Features</a>
+    <a href="#screenshots" data-i="n.shots">Screenshots</a>
+    <a href="#hubs" data-i="n.hubs">Hubs</a>
+    <a href="guide-en.html" data-i="n.guide">User guide</a>
+    <a href="#download" data-i="n.download">Download</a>
+    <a href="#hubadmin" data-i="n.verlihub">Hub admin</a>
+    <a href="#feedback" data-i="n.feedback">Feedback</a>
+    <a href="#about" data-i="n.about">About</a>
+  </div>
+  <select class="langsel" id="langsel" aria-label="Language"><option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="it">Italiano</option><option value="nl">Nederlands</option><option value="pl">Polski</option><option value="pt">Português</option><option value="ro">Română</option><option value="ru">Русский</option><option value="hu">Magyar</option></select>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+  <div>
+    <div class="applogo"><img src="logo.webp" srcset="logo-184.webp 184w, logo.webp 368w" sizes="(max-width:818px) 105px, (max-width:1182px) 12.85vw, 152px" alt="ADC++" width="368" height="315"><span>2026</span></div>
+    <h1><span data-i="h.title">DC++ on your Android phone</span></h1>
+    <p data-i="h.text">Android-DC++ is a Direct Connect (DC++) client for Android, built on top of the original open-source AnDCpp project. Connect to hubs, chat, browse file lists, and download and upload — on NMDCS and ADCS hubs, plain or encrypted. (First ever fully functioning Android DC++ Client)</p>
+    <p class="meta" data-i="h.meta">Version 2.1.0 · Android 4.1 or newer · Encrypted transfers need Android 5 or newer</p>
+  </div>
+
+  <div class="phone"><picture><source type="image/webp" srcset="shots/welcome-280.webp 280w, shots/welcome-420.webp 420w, shots/welcome-540.webp 540w" sizes="(max-width:700px) 240px, 280px"><img src="shots/welcome.jpg?v=2" alt="The Android-DC++ Welcome screen" width="540" height="1170" fetchpriority="high"></picture></div>
+</div></header>
+
+<main>
+<section class="band"><div class="wrap">
+  <div class="hl">
+    <div><b>NMDCS &amp; ADCS</b><span data-i="hl1">Plain and secure hubs: dchub, nmdcs, adc, adcs</span></div>
+    <div><b data-i="hl2b">Encrypted</b><span data-i="hl2">TLS 1.2 / 1.3 transfers with users who support them</span></div>
+    <div><b data-i="hl3b">5 + 5 slots</b><span data-i="hl3">5 upload and 5 download slots by default</span></div>
+    <div><b data-i="hl4b">Active mode</b><span data-i="hl4">With manual or PiA port forwarding</span></div>
+    <div><b data-i="hl5b">Hub admin</b><span data-i="hl5">A full hub admin panel for operators</span></div>
+  </div>
+</div></section>
+
+<section class="band alt" id="features"><div class="wrap">
+  <div class="applogo sm" aria-hidden="true"><img src="logo-184.webp" alt="" width="184" height="157"><span>2026</span></div>
+  <h2 data-i="f.title">Features</h2>
+  <div class="grid">
+    <div><h3 data-i="f.hubs">Hubs</h3><ul>
+      <li data-i="f.hubs1">Browse public hubs, choose or add hub-list sources</li>
+      <li data-i="f.hubs2">Save favourite hubs, auto-connect on start</li>
+      <li data-i="f.hubs3">Connect to several hubs at once</li>
+      <li data-i="f.hubs4">Runs in a background service with reconnection and network recovery</li>
+    </ul></div>
+    <div><h3 data-i="f.chat">Chat &amp; users</h3><ul>
+      <li data-i="f.chat1">Main hub chat (also <code>/me</code>)</li>
+      <li data-i="f.chat2">Private messages, one tab per person</li>
+      <li data-i="f.chat3">PM envelope with a badge counting every new PM</li>
+      <li data-i="f.chat4">Block PMs from a user on a hub (⊘) — saved after restart</li>
+      <li data-i="f.chat5">Optional description shown next to your nick, for all hubs or per hub</li>
+      <li data-i="f.chat6">User lists for every connected hub</li>
+      <li data-i="f.chat7">Hub menus (commands sent by the hub)</li>
+    </ul></div>
+    <div><h3 data-i="f.files">Files</h3><ul>
+      <li data-i="f.files1">Search all connected hubs, and answer other users' searches</li>
+      <li data-i="f.files2">Browse and save user file lists across restarts</li>
+      <li data-i="f.files3">Downloads with resume, progress and a choice of folder</li>
+      <li data-i="f.files4">Uploads, in active or passive mode</li>
+    </ul></div>
+    <div><h3 data-i="f.sec">Security</h3><ul>
+      <li data-i="f.sec1">Encrypted hub connections (NMDCS, ADCS)</li>
+      <li data-i="f.sec2">Encrypted transfers (ADCS/0.10, TLS 1.2/1.3)</li>
+      <li data-i="f.sec3">Hub keyprints remembered, with a warning if one changes</li>
+    </ul></div>
+    <div><h3 data-i="f.setup">Your setup</h3><ul>
+      <li data-i="f.setup1">Dark and light themes</li>
+      <li data-i="f.setup2">Settings, saved hubs and identity survive a reinstall (backup in <code>Download/Android-DC++</code>)</li>
+      <li data-i="f.setup3">Upload slots adjustable in Settings (minimum 3)</li>
+      <li data-i="f.setup4">Built-in auto-update: checks every half hour and when the app starts</li>
+      <li data-i="f.setup5">Auto-save: your settings, hubs and running transfers are saved to your phone automatically. After app update, or uninstall and reinstall, settings &amp; hubs are reloaded automatically</li>
+    </ul></div>
+    <div><h3 data-i="f.phl">Public hub list's</h3><ul>
+      <li data-i="f.phl1">Browse public hub lists: name, description, users, total share and country</li>
+      <li data-i="f.phl2">Choose the list source, <b>Add URL</b>, <b>Edit URLs</b> (edit or delete) and <b>Refresh</b></li>
+      <li data-i="f.phl3">Compressed <code>.bz2</code> lists supported</li>
+      <li data-i="f.phl4">Tap a hub to connect, add it to favourites or copy its address</li>
+    </ul></div>
+    <div><h3 data-i="f.active">Active mode</h3><ul>
+      <li data-i="f.active1">Other users can connect to you: faster, and works with passive users</li>
+      <li data-i="f.active2">Manual port forwarding: set your forwarded port</li>
+      <li data-i="f.active3">PiA port forwarding: automatic with Private Internet Access VPN</li>
+      <li data-i="f.active4">Also works out a router's UPnP / NAT-PMP mapping, and falls back to passive when it can't be active</li>
+    </ul></div>
+    <div><h3 data-i="f.wifi">Wi-Fi &amp; mobile data</h3><ul>
+      <li data-i="f.wifi1">Lock to Wi-Fi only, so it won't use your mobile data</li>
+      <li data-i="f.wifi2">Seamless switching from Wi-Fi to mobile data and back (Downloads &amp; Uploads resume automatically)</li>
+    </ul></div>
+    <div><h3 data-i="f.hood">Under the hood</h3><ul>
+      <li data-i="f.hood1">ConnectToMe, RevConnect and UserIP2 handling</li>
+      <li data-i="f.hood2">BZip2 compressed public hub lists</li>
+      <li data-i="f.hood3">BLOM extension for hubs that require it</li>
+      <li data-i="f.hood4">Tested with over 400 GB of transfers</li>
+    </ul></div>
+  </div>
+</div></section>
+
+<section class="band" id="hubs"><div class="wrap">
+  <div class="applogo sm" aria-hidden="true"><img src="logo-184.webp" alt="" width="184" height="157"><span>2026</span></div>
+  <h2 data-i="s.title">Supported hubs</h2>
+  <p class="lead" data-i="s.lead">Type the hub address in the Login tab in any of these forms.</p>
+  <div class="scroll"><table>
+    <thead><tr><th data-i="s.th1">Address</th><th data-i="s.th2">Protocol</th><th data-i="s.th3">Notes</th></tr></thead>
+    <tbody>
+      <tr><td data-i="s.a1"><code>host:port</code> or <code>dchub://host:port</code></td><td>NMDC</td><td data-i="s.n1">The classic DC protocol. Port 411 if none is given.</td></tr>
+      <tr><td><code>nmdcs://host:port</code></td><td data-i="s.p2">NMDC over TLS</td><td data-i="s.n2">Encrypted hub connection.</td></tr>
+      <tr><td><code>adc://host:port</code></td><td>ADC</td><td data-i="s.n3">The newer DC protocol. A port is required.</td></tr>
+      <tr><td><code>adcs://host:port</code></td><td data-i="s.p4">ADC over TLS</td><td data-i="s.n4">Encrypted hub connection. Add <code>/?kp=SHA256/…</code> to pin the hub's keyprint.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="note" data-i="s.note"><b>Secure hubs and keyprints.</b> The first time you connect to an <code>nmdcs://</code> or <code>adcs://</code> hub, its keyprint is remembered. If it changes later, the app warns you and waits for you to trust the new one. A keyprint given in the address (<code>?kp=</code>) must match, or the app won't connect.</div>
+  <p data-i="s.refuse">If a hub refuses you — wrong password, nick taken, too few slots, banned — the app tells you why, and it doesn't keep reconnecting to a hub that asked you not to come back.</p>
+</div></section>
+
+
+<section class="band alt" id="screenshots"><div class="wrap">
+  <div class="applogo sm" aria-hidden="true"><img src="logo-184.webp" alt="" width="184" height="157"><span>2026</span></div>
+  <h2 data-i="sh.title">Screenshots</h2>
+  <div class="shotnav"><button type="button" id="prev" aria-label="Previous screenshots">‹</button><button type="button" id="next" aria-label="Next screenshots">›</button></div>
+  <div class="shots" id="shots">
+    <figure><img src="shots/welcome.jpg?v=2" srcset="shots/t/welcome.jpg?v=2 270w, shots/welcome.jpg?v=2 540w" sizes="208px" alt="Welcome screen" loading="lazy" width="540" height="1170"><figcaption data-i="c1">Welcome<span>Status and shortcuts</span></figcaption></figure>
+    <figure><img src="shots/login.jpg?v=2" srcset="shots/t/login.jpg?v=2 270w, shots/login.jpg?v=2 540w" sizes="208px" alt="Login tab" loading="lazy" width="540" height="1170"><figcaption data-i="c2">Login<span>Hub address, nickname and description</span></figcaption></figure>
+    <figure><img src="shots/hubs.jpg" srcset="shots/t/hubs.jpg 270w, shots/hubs.jpg 540w" sizes="208px" alt="Hubs tab" loading="lazy" width="540" height="1170"><figcaption data-i="c3">Hubs<span>Saved and connected hubs</span></figcaption></figure>
+    <figure><img src="shots/chat.jpg?v=2" srcset="shots/t/chat.jpg?v=2 270w, shots/chat.jpg?v=2 540w" sizes="208px" alt="Chat tab" loading="lazy" width="540" height="1170"><figcaption data-i="c4">Chat<span>Hub chat and Hub admin</span></figcaption></figure>
+    <figure><img src="shots/users.jpg" srcset="shots/t/users.jpg 270w, shots/users.jpg 540w" sizes="208px" alt="Users tab" loading="lazy" width="540" height="1170"><figcaption data-i="c5">Users<span>Who is online</span></figcaption></figure>
+    <figure><img src="shots/transfers-both.jpg?v=2" srcset="shots/t/transfers-both.jpg?v=2 270w, shots/transfers-both.jpg?v=2 540w" sizes="208px" alt="Transfers tab with downloads and uploads at the same time" loading="lazy" width="540" height="1170"><figcaption data-i="c6">Transfers<span>Downloads and uploads at the same time</span></figcaption></figure>
+    <figure><img src="shots/downloads5.jpg?v=2" srcset="shots/t/downloads5.jpg?v=2 270w, shots/downloads5.jpg?v=2 540w" sizes="208px" alt="Transfers tab with 5 downloads" loading="lazy" width="540" height="1170"><figcaption data-i="c7">Downloads<span>5 simultaneous downloads</span></figcaption></figure>
+    <figure><img src="shots/uploads5.jpg?v=2" srcset="shots/t/uploads5.jpg?v=2 270w, shots/uploads5.jpg?v=2 540w" sizes="208px" alt="Transfers tab with 5 uploads" loading="lazy" width="540" height="1170"><figcaption data-i="c8">Uploads<span>5 simultaneous uploads</span></figcaption></figure>
+    <figure><img src="shots/netstats.jpg" srcset="shots/t/netstats.jpg 270w, shots/netstats.jpg 540w" sizes="208px" alt="Network Stats tab" loading="lazy" width="540" height="1170"><figcaption data-i="c9">Network Stats<span>Totals and connection mode</span></figcaption></figure>
+    <figure><img src="shots/filelists.jpg" srcset="shots/t/filelists.jpg 270w, shots/filelists.jpg 540w" sizes="208px" alt="File Lists tab" loading="lazy" width="540" height="1170"><figcaption data-i="c10">File Lists<span>Saved file lists</span></figcaption></figure>
+    <figure><img src="shots/pm.jpg?v=3" srcset="shots/t/pm.jpg?v=3 270w, shots/pm.jpg?v=3 540w" sizes="208px" alt="Private message" loading="lazy" width="540" height="1170"><figcaption data-i="c11">Private messages<span>Unread badge, block PMs</span></figcaption></figure>
+    <figure><img src="shots/publichubs.jpg" srcset="shots/t/publichubs.jpg 270w, shots/publichubs.jpg 540w" sizes="208px" alt="Public hub list's" loading="lazy" width="540" height="1170"><figcaption data-i="c12">Public hub list's<span>Find hubs from hub lists</span></figcaption></figure>
+    <figure><img src="shots/menu.jpg?v=2" srcset="shots/t/menu.jpg?v=2 270w, shots/menu.jpg?v=2 540w" sizes="208px" alt="App menu" loading="lazy" width="540" height="1170"><figcaption data-i="c13">Menu<span>WiFi Only, Settings and more</span></figcaption></figure>
+    <figure><img src="shots/settings.jpg" srcset="shots/t/settings.jpg 270w, shots/settings.jpg 540w" sizes="208px" alt="Settings screen" loading="lazy" width="540" height="1170"><figcaption data-i="c14">Settings<span>Folders, upload slots and ports</span></figcaption></figure>
+  </div>
+</div></section>
+
+<section class="band" id="guide"><div class="wrap two">
+  <div>
+    <div class="applogo sm" aria-hidden="true"><img src="logo-184.webp" alt="" width="184" height="157"><span>2026</span></div>
+    <h2 data-i="g.title">User guide</h2>
+    <p class="lead" data-i="g.lead">Every tab, menu and setting explained, with hub addresses, downloads and uploads, active and passive mode, backups and troubleshooting.</p>
+    <a class="btn main" href="guide-en.html" data-i="g.btn">Open the user guide</a>
+  </div>
+  <div>
+    <h3 data-i="g.avail">Available in 11 languages</h3>
+    <p class="langs" style="margin-top:0">
+      <a href="guide-en.html">English</a><a href="guide-de.html">Deutsch</a><a href="guide-es.html">Español</a>
+      <a href="guide-fr.html">Français</a><a href="guide-it.html">Italiano</a><a href="guide-nl.html">Nederlands</a>
+      <a href="guide-pl.html">Polski</a><a href="guide-pt.html">Português</a><a href="guide-ro.html">Română</a>
+      <a href="guide-ru.html">Русский</a><a href="guide-hu.html">Magyar</a>
+    </p>
+  </div>
+</div></section>
+
+<section class="band dl" id="download"><div class="wrap">
+  <div>
+    <div class="applogo sm" aria-hidden="true"><img src="logo-184.webp" alt="" width="184" height="157"><span>2026</span></div>
+    <h2 data-i="d.title">Download</h2>
+    <p data-i="d.text">Version 2.1.0. Needs Android 4.1 or newer; encrypted transfers need Android 5 or newer.</p>
+    <div class="cta">
+      <a class="btn main" href="https://github.com/stevemorris528/Android-DC.2026/releases/latest" data-i="d.btn">Download the APK</a>
+    </div>
+    <p style="margin-top:16px"><a href="changelog.html" data-i="d.chg">What's new — changelog</a> · <a href="https://github.com/stevemorris528/Android-DC.2026/releases" data-i="d.all">All releases</a></p>
+  </div>
+  <div>
+    <h3 data-i="d.install">Installing the APK</h3>
+    <ol>
+      <li data-i="d.s1">Download the APK on your phone.</li>
+      <li data-i="d.s2">Open it from your notifications or the Downloads folder.</li>
+      <li data-i="d.s3">If Android asks, allow your browser or file manager to <b>install unknown apps</b>.</li>
+      <li data-i="d.s4">Tap <b>Install</b>, then open the app.</li>
+      <li data-i="d.s5">Allow storage permission and allow it to ignore battery optimisation, so hub connections stay alive in the background.</li>
+    </ol>
+  </div>
+</div></section>
+
+<section class="band alt" id="hubadmin"><div class="wrap">
+  <div class="applogo sm" aria-hidden="true"><img src="logo-184.webp" alt="" width="184" height="157"><span>2026</span></div>
+  <h2 data-i="v.title">Hub admin</h2>
+  <p data-i="v.note"><i>(Admin functions are in development, and the hub or app may need some reconfiguring for some functions to work. Please contact the developer if you have any problems.)</i></p>
+</div>
+<div class="wrap two hubpart" id="verlihub">
+  <div>
+    <h3 class="hubname">Verlihub</h3>
+    <p class="lead" data-i="v.lead">On Verlihub hubs, a <b>"Hub admin"</b> button in the hub chat tab of your hub opens a full-screen admin panel. To log in as admin, your nick must be registered on the hub as <b>class 10</b>.</p>
+    <p data-i="v.rank">Your rank is detected from the hub; actions above your rank are shown locked with the rank they need.</p>
+  </div>
+  <div class="grid grid2">
+    <div><h3 data-i="v.stats">Live stats</h3><ul><li data-i="v.stats1">CPU, RAM, users, share, load, uptime</li></ul></div>
+    <div><h3 data-i="v.ctrl">Hub control</h3><ul><li data-i="v.ctrl1">Reload, restart, stop, hublist, broadcast, topic</li></ul></div>
+    <div><h3 data-i="v.mod">Moderation</h3><ul><li data-i="v.mod1">Kick, ban, temp ban, gag, get IP, register, change class</li></ul></div>
+    <div><h3 data-i="v.set">Hub settings</h3><ul><li data-i="v.set1">Name, description, owner, max users, min share</li></ul></div>
+  </div>
+</div>
+<div class="wrap">
+  <div class="shots admin-shots">
+    <figure><img src="shots/admin-dashboard.jpg?v=2" srcset="shots/t/admin-dashboard.jpg?v=2 270w, shots/admin-dashboard.jpg?v=2 540w" sizes="208px" alt="Hub admin dashboard" loading="lazy" width="540" height="1170"><figcaption data-i="vc1">Dashboard<span>Live hub stats</span></figcaption></figure>
+    <figure><img src="shots/admin-actions.jpg" srcset="shots/t/admin-actions.jpg 270w, shots/admin-actions.jpg 540w" sizes="208px" alt="Hub admin actions" loading="lazy" width="540" height="1170"><figcaption data-i="vc2">Hub control<span>Messages, moderation and hub actions</span></figcaption></figure>
+    <figure><img src="shots/admin-settings.jpg?v=2" srcset="shots/t/admin-settings.jpg?v=2 270w, shots/admin-settings.jpg?v=2 540w" sizes="208px" alt="Hub settings" loading="lazy" width="540" height="1170"><figcaption data-i="vc3">Hub settings<span>Every hub setting, searchable</span></figcaption></figure>
+    <figure><img src="shots/admin-connection.jpg?v=2" srcset="shots/t/admin-connection.jpg?v=2 270w, shots/admin-connection.jpg?v=2 540w" sizes="208px" alt="Hub admin connection" loading="lazy" width="540" height="1170"><figcaption data-i="vc4">Connection<span>Hub, rank and advanced options</span></figcaption></figure>
+    <figure><img src="shots/admin-aibot.jpg?v=2" srcset="shots/t/admin-aibot.jpg?v=2 270w, shots/admin-aibot.jpg?v=2 540w" sizes="208px" alt="Hub AI bot" loading="lazy" width="540" height="1170"><figcaption data-i="vc5">AI bot<span>Bot status, spend and switches</span></figcaption></figure>
+  </div>
+</div>
+<div class="wrap two hubpart" id="uhub">
+  <div>
+    <h3 class="hubname">uHub</h3>
+    <p class="lead" data-i="u.lead">On uHub hubs, the same <b>"Hub admin"</b> button opens the panel for operators and above. It shows only what uHub supports.</p>
+  </div>
+  <div class="grid grid2">
+    <div><h3 data-i="v.stats">Live stats</h3><ul><li data-i="u.stats1">Users, operators, share, user limit, network, uptime</li></ul></div>
+    <div><h3 data-i="v.ctrl">Hub control</h3><ul><li data-i="u.ctrl1">Reload, shut down, broadcast, topic, hub log, AI bot</li></ul></div>
+    <div><h3 data-i="v.mod">Moderation</h3><ul><li data-i="u.mod1">Kick, ban, unban, redirect, find by IP, chat history</li></ul></div>
+    <div><h3 data-i="u.reg">Registered users</h3><ul><li data-i="u.reg1">Add, change level, new password, delete</li></ul></div>
+  </div>
+</div>
+<div class="wrap">
+  <div class="shots admin-shots">
+    <figure><img src="shots/uhub-dashboard.jpg" srcset="shots/t/uhub-dashboard.jpg 270w, shots/uhub-dashboard.jpg 540w" sizes="208px" alt="uHub dashboard" loading="lazy" width="540" height="1170"><figcaption data-i="vc1">Dashboard<span>Live hub stats</span></figcaption></figure>
+    <figure><img src="shots/uhub-actions.jpg" srcset="shots/t/uhub-actions.jpg 270w, shots/uhub-actions.jpg 540w" sizes="208px" alt="uHub hub control" loading="lazy" width="540" height="1170"><figcaption data-i="vc2">Hub control<span>Messages, moderation and hub actions</span></figcaption></figure>
+    <figure><img src="shots/uhub-menu.jpg" srcset="shots/t/uhub-menu.jpg 270w, shots/uhub-menu.jpg 540w" sizes="208px" alt="uHub admin menu" loading="lazy" width="540" height="1170"><figcaption data-i="uc3">Menu<span>All the uHub admin pages</span></figcaption></figure>
+    <figure><img src="shots/uhub-users.jpg" srcset="shots/t/uhub-users.jpg 270w, shots/uhub-users.jpg 540w" sizes="208px" alt="uHub registered users" loading="lazy" width="540" height="1170"><figcaption data-i="uc4">Registered users<span>Add, change level, new password, delete</span></figcaption></figure>
+  </div>
+</div>
+<div class="wrap two hubpart" id="ynhub">
+  <div>
+    <h3 class="hubname">YnHub</h3>
+    <p class="lead" data-i="y.lead">On YnHub hubs, the same <b>"Hub admin"</b> button opens the panel for operators and above. It shows only the pages and buttons your account can use on that hub.</p>
+  </div>
+  <div class="grid grid2">
+    <div><h3 data-i="v.stats">Live stats</h3><ul><li data-i="y.stats1">CPU, RAM, users, operators, user limit, uptime</li></ul></div>
+    <div><h3 data-i="v.ctrl">Hub control</h3><ul><li data-i="y.ctrl1">Messages, topic, MOTD and hub texts, lock hub, AI bot</li></ul></div>
+    <div><h3 data-i="v.mod">Moderation</h3><ul><li data-i="y.mod1">Kick, ban, unban, mute, warn, redirect, IP info</li></ul></div>
+    <div><h3 data-i="y.acc">Accounts</h3><ul><li data-i="y.acc1">Add, change level, new password, rename, delete</li></ul></div>
+    <div><h3 data-i="v.set">Hub settings</h3><ul><li data-i="y.set1">User limit, share, slots, redirects, chat rooms</li></ul></div>
+  </div>
+</div>
+<div class="wrap">
+  <div class="shots admin-shots">
+    <figure><img src="shots/ynhub-dashboard.jpg" srcset="shots/t/ynhub-dashboard.jpg 270w, shots/ynhub-dashboard.jpg 540w" sizes="208px" alt="YnHub dashboard" loading="lazy" width="540" height="1170"><figcaption data-i="vc1">Dashboard<span>Live hub stats</span></figcaption></figure>
+    <figure><img src="shots/ynhub-actions.jpg" srcset="shots/t/ynhub-actions.jpg 270w, shots/ynhub-actions.jpg 540w" sizes="208px" alt="YnHub hub control" loading="lazy" width="540" height="1170"><figcaption data-i="vc2">Hub control<span>Messages, moderation and hub actions</span></figcaption></figure>
+    <figure><img src="shots/ynhub-menu.jpg" srcset="shots/t/ynhub-menu.jpg 270w, shots/ynhub-menu.jpg 540w" sizes="208px" alt="YnHub admin menu" loading="lazy" width="540" height="1170"><figcaption data-i="yc3">Menu<span>All the YnHub admin pages</span></figcaption></figure>
+    <figure><img src="shots/ynhub-settings.jpg" srcset="shots/t/ynhub-settings.jpg 270w, shots/ynhub-settings.jpg 540w" sizes="208px" alt="YnHub hub settings" loading="lazy" width="540" height="1170"><figcaption data-i="yc4">Hub settings<span>User limit, share, slots, redirects, chat rooms</span></figcaption></figure>
+  </div>
+</div>
+<div class="wrap two hubpart" id="ptokax">
+  <div>
+    <h3 class="hubname">PtokaX</h3>
+    <p class="lead" data-i="p.lead">On PtokaX hubs, the same <b>"Hub admin"</b> button opens the panel for operators and above. It shows only the pages and buttons your account can use on that hub.</p>
+    <p data-i="p.script"><b>PtokaX needs a script to edit users properly.</b> <a href="https://github.com/stevemorris528/ptokax_hubadmin_lula-">hubadmin.lua</a></p>
+  </div>
+  <div class="grid grid2">
+    <div><h3 data-i="v.stats">Live stats</h3><ul><li data-i="p.stats1">Users, operators, share, uptime</li></ul></div>
+    <div><h3 data-i="v.ctrl">Hub control</h3><ul><li data-i="p.ctrl1">Messages, topic, scripts, reload texts, restart hub, AI bot</li></ul></div>
+    <div><h3 data-i="v.mod">Moderation</h3><ul><li data-i="p.mod1">Kick, ban, unban, gag, disconnect, redirect, IP info</li></ul></div>
+    <div><h3 data-i="y.acc">Accounts</h3><ul><li data-i="p.acc1">Add, remove, change profile, password, rename</li></ul></div>
+  </div>
+</div>
+<div class="wrap">
+  <div class="shots admin-shots">
+    <figure><img src="shots/ptokax-dashboard.jpg" srcset="shots/t/ptokax-dashboard.jpg 270w, shots/ptokax-dashboard.jpg 540w" sizes="208px" alt="PtokaX dashboard" loading="lazy" width="540" height="1170"><figcaption data-i="vc1">Dashboard<span>Live hub stats</span></figcaption></figure>
+    <figure><img src="shots/ptokax-actions.jpg" srcset="shots/t/ptokax-actions.jpg 270w, shots/ptokax-actions.jpg 540w" sizes="208px" alt="PtokaX hub control" loading="lazy" width="540" height="1170"><figcaption data-i="vc2">Hub control<span>Messages, moderation and hub actions</span></figcaption></figure>
+    <figure><img src="shots/ptokax-menu.jpg" srcset="shots/t/ptokax-menu.jpg 270w, shots/ptokax-menu.jpg 540w" sizes="208px" alt="PtokaX admin menu" loading="lazy" width="540" height="1170"><figcaption data-i="pc3">Menu<span>All the PtokaX admin pages</span></figcaption></figure>
+    <figure><img src="shots/ptokax-scripts.jpg" srcset="shots/t/ptokax-scripts.jpg 270w, shots/ptokax-scripts.jpg 540w" sizes="208px" alt="PtokaX scripts" loading="lazy" width="540" height="1170"><figcaption data-i="pc4">Scripts<span>Start, stop and restart scripts</span></figcaption></figure>
+    <figure><img src="shots/ptokax-console.jpg" srcset="shots/t/ptokax-console.jpg 270w, shots/ptokax-console.jpg 540w" sizes="208px" alt="PtokaX chat and console" loading="lazy" width="540" height="1170"><figcaption data-i="pc5">Chat &amp; console<span>Hub commands and replies in one place</span></figcaption></figure>
+  </div>
+</div></section>
+
+<section class="band alt" id="feedback"><div class="wrap two">
+  <div>
+    <div class="applogo sm" aria-hidden="true"><img src="logo-184.webp" alt="" width="184" height="157"><span>2026</span></div>
+    <h2 data-i="fb.title">Feedback &amp; problems</h2>
+    <p class="lead" data-i="fb.lead">Had a problem with the app, or have an idea to make it better? Tell us here. Your message goes straight to the developer.</p>
+    <p data-i="fb.tip">For problems, it helps to say what you were doing, what you expected, and what happened instead.</p>
+  </div>
+  <form class="fb" id="fb" novalidate>
+    <label for="fb-msg" data-i="fb.msg">Message</label>
+    <textarea id="fb-msg" name="message" rows="7" required maxlength="5000" placeholder="Describe the problem or your suggestion" data-ph="fb.ph"></textarea>
+    <label for="fb-email" data-i="fb.email">Your email <span>(required)</span></label>
+    <input id="fb-email" name="email" type="email" autocomplete="email" required>
+    <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button class="btn main" type="submit" id="fb-send" data-i="fb.send">Send</button>
+    <p id="fb-status" role="status" aria-live="polite"></p>
+  </form>
+</div></section>
+
+<section class="band" id="about"><div class="wrap two">
+  <div>
+    <div class="applogo sm" aria-hidden="true"><img src="logo-184.webp" alt="" width="184" height="157"><span>2026</span></div>
+    <h2 data-i="a.title">About</h2>
+    <p class="lead">ADC++ android-dc++ project AKA (<b>PuffingMad</b>), 2026.</p>
+    <p data-i="a.based">Based on the original open-source <b>AnDCpp</b> project.</p>
+  </div>
+  <div>
+    <h3 data-i="a.lic">Licence</h3>
+    <p data-i="a.rel">Released under the <b>GNU GPL v3.0</b>. The source code is on GitHub:</p>
+    <p><a href="https://github.com/stevemorris528/Android-DC.2026" class="ghlink"><svg class="ghmark" viewBox="0 0 16 16" width="20" height="20" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>github.com/stevemorris528/Android-DC.2026</a></p>
+    <p class="hubline"><span data-i="ft.clients">For a full list of DC++ clients visit</span> <a class="hublist" href="https://hublist.pwiam.com/en/article/dc/clients/" rel="noopener"><img src="https://hublist.pwiam.com/images/brand/hublist-icon.svg" alt="" width="18" height="18">Public DC Hublist</a></p>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap two">
+  <span data-i="ft.text">ADC++ android-dc++ project AKA (PuffingMad)<br>© 2026 PuffingMad · Based on the original AnDCpp project · GNU GPL v3.0</span>
+  <span class="ftlinks"><a href="#top" data-i="ft.top">Back to top</a></span>
+</div></footer>
+
+<script id="i18ncore">
+/* Website language support. English text lives in the HTML; each other language is in lang/xx.js and is loaded only when needed.
+   Elements carry data-i="key" (text/HTML) or data-ph="key" (placeholder). */
+(function(){
+const LANGS=[['en','English'],['de','Deutsch'],['es','Español'],['fr','Français'],['it','Italiano'],['nl','Nederlands'],['pl','Polski'],['pt','Português'],['ro','Română'],['ru','Русский'],['hu','Magyar']];
+
+const D={
+en:{
+"fb.e1":"Please type your message first.","fb.e2":"Please enter email","fb.e3":"Invalid email","fb.sending":"Sending…",
+"fb.ok":"Thank you — your message has been sent.","fb.fail":"Sorry, it could not be sent{x}. Please try again later.",
+"fb.noconn":"Sorry, it could not be sent (no connection). Your message is kept here — please try again.",
+"lang":"Language","gp.loading":"Loading…","gp.err":"Sorry, this page could not be loaded","gp.dl":"Download PDF"
+}
+};
+const LV="1"; // bump when a file in lang/ changes
+
+const ok=c=>LANGS.some(l=>l[0]===c);
+function detect(){
+  const p=document.documentElement.dataset.lang;
+  if(p&&ok(p))return p;
+  const q=new URLSearchParams(location.search).get('lang');
+  if(q&&ok(q.toLowerCase()))return q.toLowerCase();
+  try{const s=localStorage.getItem('lang');if(s&&ok(s))return s}catch(e){}
+  for(const l of (navigator.languages||[navigator.language||'en'])){const c=String(l).slice(0,2).toLowerCase();if(ok(c))return c}
+  return 'en';
+}
+const orig=new Map();
+const wait={};
+function load(c){
+  if(D[c]||c==='en')return Promise.resolve();
+  return wait[c]||(wait[c]=new Promise(res=>{const s=document.createElement('script');s.src='lang/'+c+'.js?v='+LV;s.onload=s.onerror=()=>res();document.head.appendChild(s)}));
+}
+const I18N={LANGS,lang:detect(),
+  add(c,d){D[c]=d},
+  t(k){return (D[I18N.lang]&&D[I18N.lang][k])||D.en[k]||k},
+  apply(){
+    const want=I18N.lang;
+    if(!D[want]&&want!=='en'){load(want).then(()=>{if(I18N.lang===want&&D[want])I18N.apply()});return}
+    const d=D[want]||{};
+    document.documentElement.lang=I18N.lang;
+    document.querySelectorAll('[data-i]').forEach(el=>{
+      if(!orig.has(el))orig.set(el,el.innerHTML);
+      const v=d[el.dataset.i];el.innerHTML=(I18N.lang!=='en'&&v)?v:orig.get(el);
+    });
+    document.querySelectorAll('[data-ph]').forEach(el=>{
+      if(!orig.has(el))orig.set(el,el.placeholder);
+      const v=d[el.dataset.ph];el.placeholder=(I18N.lang!=='en'&&v)?v:orig.get(el);
+    });
+    // Guide links open the guide in the same language
+    document.querySelectorAll('a[href^="guide-"]').forEach(a=>{
+      if(a.closest('.langs')||a.closest('#out'))return;
+      const u=new URL(a.getAttribute('href'),location.href);
+      a.setAttribute('href','guide-'+I18N.lang+'.html'+u.hash);
+    });
+    const sel=document.getElementById('langsel');
+    if(sel){sel.value=I18N.lang;sel.setAttribute('aria-label',I18N.t('lang'))}
+  },
+  set(c){if(!ok(c))return;I18N.lang=c;try{localStorage.setItem('lang',c)}catch(e){}I18N.apply()}
+};
+window.I18N=I18N;
+
+const sel=document.getElementById('langsel');
+if(sel){
+  sel.innerHTML=LANGS.map(([c,n])=>'<option value="'+c+'">'+n+'</option>').join('');
+  sel.addEventListener('change',()=>{
+    if(sel.dataset.page==='guide'){
+      try{localStorage.setItem('lang',sel.value)}catch(e){}
+      location.href='guide-'+sel.value+'.html'+location.hash;
+    }else if(sel.dataset.page==='changelog'){
+      try{localStorage.setItem('lang',sel.value)}catch(e){}
+      const q=new URLSearchParams(location.search);q.set('lang',sel.value);location.search=q.toString();
+    }else I18N.set(sel.value);
+  });
+}
+if(document.getElementById('langs'))document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('.langs a[href^="guide-"]');const m=a&&a.getAttribute('href').match(/^guide-([a-z]{2})\.html/);if(m){try{localStorage.setItem('lang',m[1])}catch(err){}}});
+I18N.apply();
+})();
+</script>
+<script>
+// Tab view: the top tabs show one section at a time instead of scrolling down the page.
+{
+const TABS=['features','screenshots','hubs','download','hubadmin','feedback','about'];
+const secs=[...document.querySelectorAll('main > section')];
+const hero=document.getElementById('top');
+const links=[...document.querySelectorAll('nav .links a[href^="#"]')];
+function show(){
+  let id='';try{id=decodeURIComponent(location.hash.slice(1))}catch(e){}
+  const el=id&&document.getElementById(id);
+  const sec=el&&el.closest('main > section');
+  const tab=sec&&TABS.includes(sec.id)?sec.id:'';
+  hero.hidden=!!tab;
+  secs.forEach(s=>{s.hidden=tab?s.id!==tab:TABS.includes(s.id)});
+  links.forEach(a=>{if(a.getAttribute('href')==='#'+tab)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  if(el&&tab&&el!==sec)el.scrollIntoView({behavior:'instant'});else window.scrollTo({top:0,behavior:'instant'});
+}
+addEventListener('hashchange',show);
+const up=document.querySelector('footer a[href="#top"]');
+if(up)up.addEventListener('click',e=>{e.preventDefault();window.scrollTo({top:0,behavior:'smooth'})});
+show();
+}
+</script>
+<script>
+{
+const s=document.getElementById('shots');
+const step=()=>(s.querySelector('figure')?.offsetWidth||220)+20;
+document.getElementById('prev').addEventListener('click',()=>s.scrollBy({left:-step()*2,behavior:'smooth'}));
+document.getElementById('next').addEventListener('click',()=>s.scrollBy({left:step()*2,behavior:'smooth'}));
+s.tabIndex=0;
+s.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){s.scrollBy({left:step()});e.preventDefault()}if(e.key==='ArrowLeft'){s.scrollBy({left:-step()});e.preventDefault()}});
+}
+{
+// Click a screenshot to see it full size; click anywhere, the X or Esc to close.
+const lb=document.createElement('div');lb.className='lightbox';lb.hidden=true;lb.setAttribute('role','dialog');lb.setAttribute('aria-modal','true');
+lb.innerHTML='<button type="button" class="lbclose" aria-label="Close">&#10005;</button><img alt="">';
+document.body.appendChild(lb);
+const big=lb.querySelector('img');let back=null;
+const close=()=>{lb.hidden=true;document.body.style.overflow='';if(back)back.focus()};
+document.querySelectorAll('.shots img,.phone img').forEach(im=>{
+  im.classList.add('zoomable');im.tabIndex=0;
+  const open=()=>{big.src=im.src;big.alt=im.alt;back=im;lb.hidden=false;document.body.style.overflow='hidden';lb.querySelector('.lbclose').focus()};
+  im.addEventListener('click',open);
+  im.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}});
+});
+lb.addEventListener('click',close);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!lb.hidden)close()});
+}
+{
+// Feedback form: sent to the developer's email through Web3Forms (the address is never in this page).
+const WEB3FORMS_KEY='378d1810-4950-4f48-908d-8586606331d2';
+const T=I18N.t;
+const f=document.getElementById('fb'),st=document.getElementById('fb-status'),btn=document.getElementById('fb-send');
+const DRAFT='fb-draft';
+try{const d=JSON.parse(localStorage.getItem(DRAFT)||'null');if(d){f.message.value=d.m||''}}catch(e){}
+f.addEventListener('input',()=>{try{localStorage.setItem(DRAFT,JSON.stringify({m:f.message.value}))}catch(e){}});
+f.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const msg=f.message.value.trim();
+  if(!msg){st.textContent=T('fb.e1');st.className='err';f.message.focus();return}
+  if(!f.email.value.trim()||!f.email.checkValidity()){st.textContent=f.email.value.trim()?T('fb.e3'):T('fb.e2');st.className='err';f.email.focus();return}
+  if(f.botcheck.checked)return;
+  const data={access_key:WEB3FORMS_KEY,subject:'Android-DC++ feedback from the website',from_name:'Android-DC++ website',
+    message:msg,
+    browser:navigator.userAgent};
+  data.email=f.email.value.trim();
+  btn.disabled=true;st.className='';st.textContent=T('fb.sending');
+  try{
+    const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});
+    const j=await r.json().catch(()=>({}));
+    if(r.ok&&j.success){f.reset();try{localStorage.removeItem(DRAFT)}catch(e){}st.className='ok';st.textContent=T('fb.ok')}
+    else{st.className='err';st.textContent=T('fb.fail').replace('{x}',j.message?' ('+j.message+')':'')}
+  }catch(err){st.className='err';st.textContent=T('fb.noconn')}
+  btn.disabled=false;
+});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Changelog · Android-DC++</title>
+<link rel="canonical" href="https://stevemorris528.github.io/changelog.html">
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="stylesheet" href="style.css?v=29">
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="brand" href="index.html"><img src="logo-184.webp" alt="" width="47" height="40">Android-DC++</a>
+  <div class="links">
+    <a href="index.html#features" data-i="n.features">Features</a>
+    <a href="index.html#screenshots" data-i="n.shots">Screenshots</a>
+    <a href="index.html#hubs" data-i="n.hubs">Hubs</a>
+    <a href="guide-en.html" data-i="n.guide">User guide</a>
+    <a href="index.html#download" data-i="n.download">Download</a>
+    <a href="index.html#hubadmin" data-i="n.verlihub">Hub admin</a>
+    <a href="index.html#feedback" data-i="n.feedback">Feedback</a>
+    <a href="index.html#about" data-i="n.about">About</a>
+  </div>
+  <select class="langsel" id="langsel" data-page="changelog" aria-label="Language"><option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="it">Italiano</option><option value="nl">Nederlands</option><option value="pl">Polski</option><option value="pt">Português</option><option value="ro">Română</option><option value="ru">Русский</option><option value="hu">Magyar</option></select>
+</div></nav>
+
+<main class="doc">
+  <article id="out"><h1 id="changelog">Changelog</h1><h2 id="210-2026-11-22">2.1.0 (2026-11-22)</h2><h3 id="new-adc-adcs-and-nmdcs-hubs">New: ADC, ADCS and NMDCS hubs</h3><ul><li><b>Hub addresses keep their protocol</b> (<code>dchub://</code>, <code>nmdcs://</code>, <code>adc://</code>, <code>adcs://</code>). Existing NMDC hubs, nicks and passwords are kept as they were.</li><li><b>ADC / ADCS hubs:</b> login (with password for registered nicks), user list, main chat, private messages, search (sending and answering), hub menus, BLOM, readable hub errors.</li><li><b>ADC transfers:</b> file lists, downloads by TTH with resume, uploads; active and passive; plain (ADC/1.0) and encrypted (ADCS/0.10, TLS 1.3/1.2) with users who support or require it. NMDC and ADC peers share one port.</li><li><b>NMDCS hubs:</b> the NMDC protocol over TLS.</li><li><b>Keyprints:</b> your own TLS certificate and keyprint (shown in About), hub keyprints remembered on first use, a warning with Trust new / Cancel when one changes, refusal on a wrong <code>?kp=</code>, keyprints in Hub details.</li><li><b>ADC identity:</b> a permanent client ID (CID); your file list now carries it (it used to carry a random ID).</li></ul><h3 id="changed">Changed</h3><ul><li>Minimum Android version is now <b>4.1</b> (TLS 1.2 for secure hubs). Encrypted transfers need Android 5.</li><li><b>Upload slots: at least 3</b> (the default was 2; many hubs require 3).</li><li>Incoming private messages add their tab quietly (or notify in the background) instead of taking over the screen.</li><li>Connecting a hub over the other protocol (plain vs secure) replaces the old connection instead of the two kicking each other.</li></ul><h3 id="fixed">Fixed</h3><ul><li>Hub-reported IP addresses ending in <code>$$</code>; nicks with non-UTF-8 characters (e.g. Cyrillic hubs) breaking file lists, PMs and downloads.</li><li>Chat and Users tabs jumping between hubs, and showing or sending to the wrong hub while one reconnects.</li><li>File lists from the Saved tab opening the PM tab; a crash when a file list finished loading while a download dialog was open.</li><li>A file list request failing at once (&quot;no valid small icon&quot;).</li><li>An NMDC peer's upload request being taken for our own pending download.</li><li>Queued downloads moving onto a hub that couldn't serve them.</li><li>A crash when deleting or reconnecting a secure hub.</li><li>Endless reconnects to a hub that asked us not to reconnect (e.g. too few slots).</li><li>Delete Hub sometimes reconnecting a different hub.</li></ul><h2 id="105">1.0.5</h2><ul><li>Previous release (NMDC only).</li></ul></article>
+</main>
+
+<footer><div class="wrap">
+  <span data-i="ft.text">ADC++ android-dc++ project AKA (PuffingMad)<br>© 2026 PuffingMad · Based on the original AnDCpp project · GNU GPL v3.0</span>
+  <span><a href="index.html" data-i="gp.home">Home</a></span>
+</div></footer>
+
+<script src="i18n.js?v=21"></script>
+<script>
+{const b=document.getElementById('dlbtn');if(b)b.addEventListener('click',()=>window.print())}
+{const p=document.getElementById('langsel').dataset.page;const a=document.querySelector('.links a[data-i="'+(p==='changelog'?'gp.changelog':'n.guide')+'"]');if(a)a.setAttribute('aria-current','page')}
+</script>
+</body>
+</html>

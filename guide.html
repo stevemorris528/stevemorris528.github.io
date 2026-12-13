@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://stevemorris528.github.io/guide-en.html">
+<title>User Guide · Android-DC++</title>
+<script>
+// Old address. Sends visitors to the new page for their language.
+(function(){
+  var L=['en','de','es','fr','it','nl','pl','pt','ro','ru','hu'],q=new URLSearchParams(location.search),h=location.hash;
+  if(q.get('doc')==='changelog'){var cl=q.get('lang');location.replace('changelog.html'+(cl&&L.indexOf(cl)>=0?'?lang='+cl:'')+h);return}
+  var c=(q.get('lang')||'').toLowerCase();
+  if(L.indexOf(c)<0){c='';try{var s=localStorage.getItem('lang');if(L.indexOf(s)>=0)c=s}catch(e){}}
+  if(!c){var n=navigator.languages||[navigator.language||'en'];for(var i=0;i<n.length;i++){var x=String(n[i]).slice(0,2).toLowerCase();if(L.indexOf(x)>=0){c=x;break}}}
+  location.replace('guide-'+(c||'en')+'.html'+h);
+})();
+</script>
+</head>
+<body>
+<p><a href="guide-en.html">User Guide</a></p>
+</body>
+</html>
