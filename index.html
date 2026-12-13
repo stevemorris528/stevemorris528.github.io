@@ -641,8 +641,7 @@ lb.addEventListener('click',close);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!lb.hidden)close()});
 }
 {
-// Feedback form: sent to the developer's email through Web3Forms (the address is never in this page).
-const WEB3FORMS_KEY='378d1810-4950-4f48-908d-8586606331d2';
+// Feedback form: sent to the developer's phone through the receiver on the home server (/api/feedback).
 const T=I18N.t;
 const f=document.getElementById('fb'),st=document.getElementById('fb-status'),btn=document.getElementById('fb-send');
 const DRAFT='fb-draft';
@@ -654,13 +653,10 @@ f.addEventListener('submit',async e=>{
   if(!msg){st.textContent=T('fb.e1');st.className='err';f.message.focus();return}
   if(!f.email.value.trim()||!f.email.checkValidity()){st.textContent=f.email.value.trim()?T('fb.e3'):T('fb.e2');st.className='err';f.email.focus();return}
   if(f.botcheck.checked)return;
-  const data={access_key:WEB3FORMS_KEY,subject:'Android-DC++ feedback from the website',from_name:'Android-DC++ website',
-    message:msg,
-    browser:navigator.userAgent};
-  data.email=f.email.value.trim();
+  const data={email:f.email.value.trim(),message:msg,browser:navigator.userAgent,botcheck:false};
   btn.disabled=true;st.className='';st.textContent=T('fb.sending');
   try{
-    const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});
+    const r=await fetch('https://androiddc.ddns.net/api/feedback',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
     const j=await r.json().catch(()=>({}));
     if(r.ok&&j.success){f.reset();try{localStorage.removeItem(DRAFT)}catch(e){}st.className='ok';st.textContent=T('fb.ok')}
     else{st.className='err';st.textContent=T('fb.fail').replace('{x}',j.message?' ('+j.message+')':'')}
