@@ -118,7 +118,7 @@ I18N.add("es",{
 "p.stats1":"Usuarios, operadores, compartido, tiempo activo",
 "p.ctrl1":"Mensajes, tema, scripts, recargar textos, reiniciar el hub, bot de IA",
 "p.mod1":"Expulsar, banear, desbanear, silenciar, desconectar, redirigir, información de IP",
-"p.acc1":"Añadir, quitar, cambiar perfil, contraseña, renombrar",
+"p.acc1":"Añadir, quitar, cambiar perfil, contraseña, renombrar","v.scr":"Scripts y plugins","v.scr1":"Iniciar, detener y reiniciar scripts, ajustes de scripts, plugins, herramientas del hub","v.rules":"Reglas y baneos","v.rules1":"Lista de baneos, derechos de usuario, redirecciones, buscar usuarios, tipos de conexión, reglas de clientes","p.set1":"Todos los ajustes del hub, redirecciones, listas de hubs, MOTD, perfiles y sus permisos",
 "vc1":"Panel<span>Estadísticas del hub en directo</span>",
 "vc2":"Control del hub<span>Mensajes, moderación y acciones del hub</span>",
 "vc3":"Ajustes del hub<span>Todos los ajustes del hub, con búsqueda</span>",

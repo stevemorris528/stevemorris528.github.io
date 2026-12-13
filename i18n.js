@@ -11,7 +11,7 @@ en:{
 "lang":"Language","gp.loading":"Loading…","gp.err":"Sorry, this page could not be loaded","gp.dl":"Download PDF"
 }
 };
-const LV="1"; // bump when a file in lang/ changes
+const LV="2"; // bump when a file in lang/ changes
 
 const ok=c=>LANGS.some(l=>l[0]===c);
 function detect(){

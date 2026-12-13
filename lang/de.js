@@ -118,7 +118,7 @@ I18N.add("de",{
 "p.stats1":"Nutzer, Operatoren, Freigabe, Laufzeit",
 "p.ctrl1":"Nachrichten, Thema, Skripte, Texte neu laden, Hub-Neustart, KI-Bot",
 "p.mod1":"Kicken, Bannen, Entbannen, Stummschalten, Trennen, Weiterleiten, IP-Info",
-"p.acc1":"Hinzufügen, entfernen, Profil ändern, Passwort, umbenennen",
+"p.acc1":"Hinzufügen, entfernen, Profil ändern, Passwort, umbenennen","v.scr":"Skripte & Plugins","v.scr1":"Skripte starten, stoppen und neu starten, Skript-Einstellungen, Plugins, Hub-Werkzeuge","v.rules":"Regeln & Banns","v.rules1":"Bannliste, Benutzerrechte, Weiterleitungen, Benutzer finden, Verbindungstypen, Client-Regeln","p.set1":"Alle Hub-Einstellungen, Weiterleitungen, Hublisten, MOTD, Profile und ihre Rechte",
 "vc1":"Dashboard<span>Live-Hub-Statistiken</span>",
 "vc2":"Hub-Steuerung<span>Nachrichten, Moderation und Hub-Aktionen</span>",
 "vc3":"Hub-Einstellungen<span>Jede Hub-Einstellung, durchsuchbar</span>",

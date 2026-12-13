@@ -118,7 +118,7 @@ I18N.add("nl",{
 "p.stats1":"Gebruikers, operators, share, uptime",
 "p.ctrl1":"Berichten, onderwerp, scripts, teksten herladen, hub herstarten, AI-bot",
 "p.mod1":"Kicken, bannen, ban opheffen, dempen, verbinding verbreken, doorsturen, IP-info",
-"p.acc1":"Toevoegen, verwijderen, profiel wijzigen, wachtwoord, hernoemen",
+"p.acc1":"Toevoegen, verwijderen, profiel wijzigen, wachtwoord, hernoemen","v.scr":"Scripts & plug-ins","v.scr1":"Scripts starten, stoppen en herstarten, scriptinstellingen, plug-ins, hubtools","v.rules":"Regels & bans","v.rules1":"Banlijst, gebruikersrechten, doorverwijzingen, gebruikers zoeken, verbindingstypen, clientregels","p.set1":"Alle hubinstellingen, doorverwijzingen, hublijsten, MOTD, profielen en hun rechten",
 "vc1":"Dashboard<span>Live hubstatistieken</span>",
 "vc2":"Hubbediening<span>Berichten, moderatie en hubacties</span>",
 "vc3":"Hubinstellingen<span>Elke hubinstelling, doorzoekbaar</span>",

@@ -397,6 +397,8 @@ footer .wrap.two{display:grid;align-items:end;gap:12px 40px}
     <div><h3 data-i="v.ctrl">Hub control</h3><ul><li data-i="v.ctrl1">Reload, restart, stop, hublist, broadcast, topic</li></ul></div>
     <div><h3 data-i="v.mod">Moderation</h3><ul><li data-i="v.mod1">Kick, ban, temp ban, gag, get IP, register, change class</li></ul></div>
     <div><h3 data-i="v.set">Hub settings</h3><ul><li data-i="v.set1">Name, description, owner, max users, min share</li></ul></div>
+    <div><h3 data-i="v.scr">Scripts &amp; plugins</h3><ul><li data-i="v.scr1">Start, stop and restart scripts, script settings, plugins, hub tools</li></ul></div>
+    <div><h3 data-i="v.rules">Rules &amp; bans</h3><ul><li data-i="v.rules1">Ban list, user rights, redirects, find users, connection types, client rules</li></ul></div>
   </div>
 </div>
 <div class="wrap">
@@ -460,6 +462,7 @@ footer .wrap.two{display:grid;align-items:end;gap:12px 40px}
     <div><h3 data-i="v.ctrl">Hub control</h3><ul><li data-i="p.ctrl1">Messages, topic, scripts, reload texts, restart hub, AI bot</li></ul></div>
     <div><h3 data-i="v.mod">Moderation</h3><ul><li data-i="p.mod1">Kick, ban, unban, gag, disconnect, redirect, IP info</li></ul></div>
     <div><h3 data-i="y.acc">Accounts</h3><ul><li data-i="p.acc1">Add, remove, change profile, password, rename</li></ul></div>
+    <div><h3 data-i="v.set">Hub settings</h3><ul><li data-i="p.set1">Every hub setting, redirects, hublists, MOTD, profiles and their rights</li></ul></div>
   </div>
 </div>
 <div class="wrap">
@@ -525,7 +528,7 @@ en:{
 "lang":"Language","gp.loading":"Loading…","gp.err":"Sorry, this page could not be loaded","gp.dl":"Download PDF"
 }
 };
-const LV="1"; // bump when a file in lang/ changes
+const LV="2"; // bump when a file in lang/ changes
 
 const ok=c=>LANGS.some(l=>l[0]===c);
 function detect(){
