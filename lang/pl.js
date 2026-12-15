@@ -118,7 +118,7 @@ I18N.add("pl",{
 "p.stats1":"Użytkownicy, operatorzy, udział, czas działania",
 "p.ctrl1":"Wiadomości, temat, skrypty, przeładowanie tekstów, restart huba, bot AI",
 "p.mod1":"Kick, ban, zdjęcie bana, wyciszenie, rozłączenie, przekierowanie, informacje o IP",
-"p.acc1":"Dodaj, usuń, zmień profil, hasło, zmień nazwę","v.scr":"Skrypty i wtyczki","v.scr1":"Uruchamianie, zatrzymywanie i restart skryptów, ustawienia skryptów, wtyczki, narzędzia huba","v.rules":"Zasady i bany","v.rules1":"Lista banów, uprawnienia użytkowników, przekierowania, szukanie użytkowników, typy połączeń, zasady klientów","p.set1":"Wszystkie ustawienia huba, przekierowania, listy hubów, MOTD, profile i ich uprawnienia",
+"p.acc1":"Dodaj, usuń, zmień profil, hasło, zmień nazwę","w.title":"Hub Admin dla Windows","w.text":"Zarządzaj swoim hubem z komputera z systemem Windows. Działa z Verlihub, uHub, YnHub i PtokaX, z kilkoma hubami otwartymi naraz, każdy w osobnej karcie. Pobierz plik zip, rozpakuj go do folderu i uruchom <b>Hub Admin.exe</b>. Potrzebujesz konta na hubie z uprawnieniami administratora.","w.btn":"Pobierz dla Windows","v.scr":"Skrypty i wtyczki","v.scr1":"Uruchamianie, zatrzymywanie i restart skryptów, ustawienia skryptów, wtyczki, narzędzia huba","v.rules":"Zasady i bany","v.rules1":"Lista banów, uprawnienia użytkowników, przekierowania, szukanie użytkowników, typy połączeń, zasady klientów","p.set1":"Wszystkie ustawienia huba, przekierowania, listy hubów, MOTD, profile i ich uprawnienia",
 "vc1":"Pulpit<span>Statystyki huba na żywo</span>",
 "vc2":"Sterowanie hubem<span>Wiadomości, moderacja i akcje huba</span>",
 "vc3":"Ustawienia huba<span>Każde ustawienie huba, z wyszukiwaniem</span>",

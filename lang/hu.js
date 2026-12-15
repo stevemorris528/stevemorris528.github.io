@@ -118,7 +118,7 @@ I18N.add("hu",{
 "p.stats1":"Felhasználók, operátorok, megosztás, üzemidő",
 "p.ctrl1":"Üzenetek, téma, szkriptek, szövegek újratöltése, hub újraindítása, AI bot",
 "p.mod1":"Kirúgás, tiltás, tiltás feloldása, némítás, lecsatlakoztatás, átirányítás, IP-információ",
-"p.acc1":"Hozzáadás, eltávolítás, profil módosítása, jelszó, átnevezés","v.scr":"Szkriptek és bővítmények","v.scr1":"Szkriptek indítása, leállítása és újraindítása, szkriptbeállítások, bővítmények, hub eszközök","v.rules":"Szabályok és kitiltások","v.rules1":"Kitiltási lista, felhasználói jogok, átirányítások, felhasználók keresése, kapcsolattípusok, kliensszabályok","p.set1":"Minden hubbeállítás, átirányítások, hublisták, MOTD, profilok és jogaik",
+"p.acc1":"Hozzáadás, eltávolítás, profil módosítása, jelszó, átnevezés","w.title":"Hub Admin Windowsra","w.text":"Kezeld a hubodat egy windowsos PC-ről. Működik Verlihub, uHub, YnHub és PtokaX hubokkal, egyszerre több hub is nyitva lehet, mindegyik a saját lapján. Töltsd le a zip fájlt, csomagold ki egy mappába, és indítsd el a <b>Hub Admin.exe</b> fájlt. Adminisztrátori jogú fiók kell a hubon.","w.btn":"Letöltés Windowsra","v.scr":"Szkriptek és bővítmények","v.scr1":"Szkriptek indítása, leállítása és újraindítása, szkriptbeállítások, bővítmények, hub eszközök","v.rules":"Szabályok és kitiltások","v.rules1":"Kitiltási lista, felhasználói jogok, átirányítások, felhasználók keresése, kapcsolattípusok, kliensszabályok","p.set1":"Minden hubbeállítás, átirányítások, hublisták, MOTD, profilok és jogaik",
 "vc1":"Irányítópult<span>Élő hubstatisztika</span>",
 "vc2":"Hubvezérlés<span>Üzenetek, moderálás és hubműveletek</span>",
 "vc3":"Hubbeállítások<span>Minden hubbeállítás, kereshetően</span>",

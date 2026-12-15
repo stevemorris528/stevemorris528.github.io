@@ -382,7 +382,10 @@ footer .wrap.two{display:grid;align-items:end;gap:12px 40px}
 </div></section>
 
 <section class="band alt" id="hubadmin"><div class="wrap">
+  <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:flex-start">
   <div class="applogo sm" aria-hidden="true"><img src="logo-184.webp" alt="" width="184" height="157"><span>2026</span></div>
+  <a class="btn main" style="margin-left:auto" href="#windows" data-i="w.title">Hub Admin for Windows</a>
+  </div>
   <h2 data-i="v.title">Hub admin</h2>
   <p data-i="v.note"><i>(Admin functions are in development, and the hub or app may need some reconfiguring for some functions to work. Please contact the developer if you have any problems.)</i></p>
 </div>
@@ -475,6 +478,15 @@ footer .wrap.two{display:grid;align-items:end;gap:12px 40px}
   </div>
 </div></section>
 
+<section class="band alt" id="windows"><div class="wrap">
+  <div class="applogo sm" aria-hidden="true"><img src="logo-184.webp" alt="" width="184" height="157"><span>2026</span></div>
+  <h2 data-i="w.title">Hub Admin for Windows</h2>
+  <p data-i="w.text">Run your hub from a Windows PC. Works with Verlihub, uHub, YnHub and PtokaX, with several hubs open at once, each in its own tab. Download the zip, extract it to a folder and run <b>Hub Admin.exe</b>. You need an account on the hub with admin rights.</p>
+  <div class="cta">
+    <a class="btn main" href="https://github.com/stevemorris528/Hub-Admin-Deasktop/releases/latest" data-i="w.btn">Download for Windows</a>
+  </div>
+</div></section>
+
 <section class="band alt" id="feedback"><div class="wrap two">
   <div>
     <div class="applogo sm" aria-hidden="true"><img src="logo-184.webp" alt="" width="184" height="157"><span>2026</span></div>
@@ -528,7 +540,7 @@ en:{
 "lang":"Language","gp.loading":"Loading…","gp.err":"Sorry, this page could not be loaded","gp.dl":"Download PDF"
 }
 };
-const LV="2"; // bump when a file in lang/ changes
+const LV="4"; // bump when a file in lang/ changes
 
 const ok=c=>LANGS.some(l=>l[0]===c);
 function detect(){
@@ -595,7 +607,7 @@ I18N.apply();
 <script>
 // Tab view: the top tabs show one section at a time instead of scrolling down the page.
 {
-const TABS=['features','screenshots','hubs','download','hubadmin','feedback','about'];
+const TABS=['features','screenshots','hubs','download','hubadmin','windows','feedback','about'];
 const secs=[...document.querySelectorAll('main > section')];
 const hero=document.getElementById('top');
 const links=[...document.querySelectorAll('nav .links a[href^="#"]')];
@@ -606,7 +618,7 @@ function show(){
   const tab=sec&&TABS.includes(sec.id)?sec.id:'';
   hero.hidden=!!tab;
   secs.forEach(s=>{s.hidden=tab?s.id!==tab:TABS.includes(s.id)});
-  links.forEach(a=>{if(a.getAttribute('href')==='#'+tab)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  links.forEach(a=>{if(a.getAttribute('href')==='#'+(tab==='windows'?'hubadmin':tab))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   if(el&&tab&&el!==sec)el.scrollIntoView({behavior:'instant'});else window.scrollTo({top:0,behavior:'instant'});
 }
 addEventListener('hashchange',show);

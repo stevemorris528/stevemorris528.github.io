@@ -118,7 +118,7 @@ I18N.add("ro",{
 "p.stats1":"Utilizatori, operatori, partajare, timp de funcționare",
 "p.ctrl1":"Mesaje, subiect, scripturi, reîncărcare texte, repornire hub, bot AI",
 "p.mod1":"Kick, ban, anulare ban, amuțire, deconectare, redirecționare, informații IP",
-"p.acc1":"Adăugare, eliminare, schimbare profil, parolă, redenumire","v.scr":"Scripturi și pluginuri","v.scr1":"Pornire, oprire și repornire scripturi, setări scripturi, pluginuri, unelte hub","v.rules":"Reguli și banuri","v.rules1":"Listă banuri, drepturi utilizatori, redirecționări, găsire utilizatori, tipuri de conexiune, reguli clienți","p.set1":"Toate setările hubului, redirecționări, liste de huburi, MOTD, profiluri și drepturile lor",
+"p.acc1":"Adăugare, eliminare, schimbare profil, parolă, redenumire","w.title":"Hub Admin pentru Windows","w.text":"Administrează-ți hubul de pe un PC cu Windows. Funcționează cu Verlihub, uHub, YnHub și PtokaX, cu mai multe huburi deschise simultan, fiecare în fila lui. Descarcă fișierul zip, extrage-l într-un folder și pornește <b>Hub Admin.exe</b>. Ai nevoie de un cont pe hub cu drepturi de administrator.","w.btn":"Descarcă pentru Windows","v.scr":"Scripturi și pluginuri","v.scr1":"Pornire, oprire și repornire scripturi, setări scripturi, pluginuri, unelte hub","v.rules":"Reguli și banuri","v.rules1":"Listă banuri, drepturi utilizatori, redirecționări, găsire utilizatori, tipuri de conexiune, reguli clienți","p.set1":"Toate setările hubului, redirecționări, liste de huburi, MOTD, profiluri și drepturile lor",
 "vc1":"Panou<span>Statistici live ale hubului</span>",
 "vc2":"Control hub<span>Mesaje, moderare și acțiuni pe hub</span>",
 "vc3":"Setări hub<span>Fiecare setare a hubului, cu căutare</span>",

@@ -118,7 +118,7 @@ I18N.add("it",{
 "p.stats1":"Utenti, operatori, condivisione, uptime",
 "p.ctrl1":"Messaggi, topic, script, ricarica testi, riavvia hub, bot IA",
 "p.mod1":"Kick, ban, rimozione ban, silenzia, disconnetti, reindirizza, info IP",
-"p.acc1":"Aggiungi, rimuovi, cambia profilo, password, rinomina","v.scr":"Script e plugin","v.scr1":"Avvia, ferma e riavvia script, impostazioni degli script, plugin, strumenti dell'hub","v.rules":"Regole e ban","v.rules1":"Elenco ban, diritti utente, reindirizzamenti, trova utenti, tipi di connessione, regole dei client","p.set1":"Tutte le impostazioni dell'hub, reindirizzamenti, hublist, MOTD, profili e i loro diritti",
+"p.acc1":"Aggiungi, rimuovi, cambia profilo, password, rinomina","w.title":"Hub Admin per Windows","w.text":"Gestisci il tuo hub da un PC Windows. Funziona con Verlihub, uHub, YnHub e PtokaX, con più hub aperti insieme, ognuno nella propria scheda. Scarica lo zip, estrailo in una cartella e avvia <b>Hub Admin.exe</b>. Serve un account sull'hub con diritti di amministratore.","w.btn":"Scarica per Windows","v.scr":"Script e plugin","v.scr1":"Avvia, ferma e riavvia script, impostazioni degli script, plugin, strumenti dell'hub","v.rules":"Regole e ban","v.rules1":"Elenco ban, diritti utente, reindirizzamenti, trova utenti, tipi di connessione, regole dei client","p.set1":"Tutte le impostazioni dell'hub, reindirizzamenti, hublist, MOTD, profili e i loro diritti",
 "vc1":"Dashboard<span>Statistiche dell'hub in tempo reale</span>",
 "vc2":"Controllo hub<span>Messaggi, moderazione e azioni dell'hub</span>",
 "vc3":"Impostazioni hub<span>Ogni impostazione dell'hub, ricercabile</span>",
